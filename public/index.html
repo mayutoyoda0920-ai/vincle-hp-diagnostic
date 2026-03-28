@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飲食店HP無料診断 | Vincle - Win together.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e6e1de;
+      --bg-light: #f7f5f5;
+      --card: #ffffff;
+      --text: #494b4d;
+      --text-light: #a6a4a3;
+      --accent: #d65b42;
+      --accent-dark: #c04a33;
+      --accent-glow: rgba(214,91,66,0.12);
+      --border: #d6d2cf;
+      --success: #5a8a6e;
+      --success-light: #e8f0eb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== ナビゲーション ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s, padding 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(230,225,222,0.92);
+      backdrop-filter: blur(12px);
+      padding: 14px 40px;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 20px;
+      width: auto;
+      filter: invert(1) brightness(0.3);
+    }
+    .nav-logo .tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      color: var(--text-light);
+    }
+    .nav-link {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-link:hover { color: var(--accent); }
+
+    /* ===== ヒーロー ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(0deg, #e6e1de, transparent);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 680px; }
+    .hero-en {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      line-height: 1.6;
+      letter-spacing: 2px;
+      color: var(--text);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 2;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-scroll {
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .hero-scroll a {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-light);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: var(--accent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 0.3; transform: scaleY(0.5); transform-origin: bottom; }
+    }
+
+    /* ===== セクション共通 ===== */
+    .section {
+      padding: 100px 24px;
+    }
+    .section-light {
+      background: var(--bg-light);
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .section-en {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 2;
+      margin-bottom: 48px;
+    }
+
+    /* ===== フォーム ===== */
+    .form-card {
+      background: var(--card);
+      border-radius: 4px;
+      padding: 48px 44px;
+    }
+    .input-group {
+      margin-bottom: 20px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .input-group input {
+      width: 100%;
+      padding: 14px 0;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      background: transparent;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .input-group input:focus {
+      border-bottom-color: var(--accent);
+    }
+    .input-group input::placeholder {
+      color: #c4c0bd;
+    }
+    .input-group .hint {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-top: 6px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 48px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 0;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .btn:hover {
+      background: var(--accent-dark);
+    }
+    .btn:disabled {
+      background: var(--border);
+      cursor: not-allowed;
+    }
+
+    /* ===== ローディング ===== */
+    .loading { display: none; text-align: center; padding: 100px 20px; }
+    .loading.active { display: block; }
+    .loader {
+      width: 2px; height: 48px;
+      background: var(--border);
+      margin: 0 auto 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .loader::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--accent);
+      animation: loaderSlide 1.2s ease infinite;
+    }
+    @keyframes loaderSlide {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(200%); }
+    }
+    .loading p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      letter-spacing: 1px;
+    }
+
+    .error-msg {
+      display: none;
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      background: var(--accent-glow);
+    }
+    .error-msg.active { display: block; }
+
+    /* ===== 結果 ===== */
+    .results { display: none; }
+    .results.active { display: block; }
+
+    /* スコア比較 */
+    .score-section {
+      text-align: center;
+      padding-bottom: 80px;
+    }
+    .score-url {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      color: var(--text-light);
+      letter-spacing: 1px;
+      word-break: break-all;
+      margin-bottom: 48px;
+    }
+    .score-comparison {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .score-box { text-align: center; }
+    .score-box .label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: var(--text-light);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .score-ring {
+      width: 180px; height: 180px;
+      position: relative;
+      margin: 0 auto;
+    }
+    .score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .score-ring .bg { stroke: #e0dcda; }
+    .score-ring .progress {
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .score-ring .value {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .score-ring .number {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text);
+    }
+    .score-ring .unit {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+    .score-arrow {
+      font-size: 1.4rem;
+      color: var(--accent);
+      opacity: 0.5;
+      animation: arrowPulse 2s ease infinite;
+    }
+    @keyframes arrowPulse {
+      0%, 100% { opacity: 0.3; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(4px); }
+    }
+    .score-diff-badge {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      padding: 10px 32px;
+      border: 1px solid var(--accent);
+      margin-bottom: 24px;
+    }
+    .issue-summary {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 2.2;
+    }
+    .issue-summary strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* カテゴリバー */
+    .category-section {
+      background: var(--bg-light);
+      padding: 80px 24px;
+    }
+    .cat-bar-item {
+      margin-bottom: 28px;
+    }
+    .cat-bar-item:last-child { margin-bottom: 0; }
+    .cat-bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .cat-bar-header .name {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .cat-bar-header .pct {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .cat-bar-track {
+      height: 3px;
+      background: #d6d2cf;
+      position: relative;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .cat-bar-fill.high { background: var(--success); }
+    .cat-bar-fill.mid { background: #c9a84c; }
+    .cat-bar-fill.low { background: var(--accent); }
+
+    /* 成長グラフ */
+    .growth-section {
+      padding: 80px 24px;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      margin-top: 40px;
+    }
+    .chart-container canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--bg-light);
+      padding: 100px 24px;
+      text-align: center;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 40px;
+      border: none;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .btn-cta.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-cta.primary:hover { background: var(--accent-dark); }
+    .btn-cta.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-cta.secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .trust-points {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .trust-point {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-light);
+      letter-spacing: 0.5px;
+    }
+    .trust-point .check {
+      width: 16px; height: 16px;
+      border: 1px solid var(--success);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+    }
+
+    /* 予約モーダル */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(73,75,77,0.4);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--bg-light);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalIn 0.4s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-header {
+      padding: 36px 36px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .modal-header h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text);
+    }
+    .modal-close {
+      width: 28px; height: 28px;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+    .modal-body { padding: 28px 36px 36px; }
+
+    .method-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .method-btn {
+      padding: 16px 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--text-light);
+    }
+    .method-btn:hover { border-color: var(--text); color: var(--text); }
+    .method-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .method-btn .icon { font-size: 1.2rem; display: block; margin-bottom: 6px; }
+
+    .booking-form .field { margin-bottom: 18px; }
+    .booking-form .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .booking-form .field input,
+    .booking-form .field select,
+    .booking-form .field textarea {
+      width: 100%;
+      padding: 12px 0;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      background: transparent;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .booking-form .field input:focus,
+    .booking-form .field select:focus,
+    .booking-form .field textarea:focus {
+      border-bottom-color: var(--accent);
+    }
+    .booking-form .field select {
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+    .booking-form .field textarea {
+      resize: vertical;
+      min-height: 60px;
+      border: 1px solid var(--border);
+      padding: 12px;
+      margin-top: 4px;
+    }
+    .booking-form .field textarea:focus { border-color: var(--accent); }
+    .booking-form .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .btn-submit-booking {
+      width: 100%;
+      padding: 16px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 12px;
+    }
+    .btn-submit-booking:hover { background: var(--accent-dark); }
+    .btn-submit-booking:disabled { background: var(--border); cursor: not-allowed; }
+
+    .booking-done {
+      display: none;
+      text-align: center;
+      padding: 24px 0;
+    }
+    .booking-done.active { display: block; }
+    .booking-done .done-icon {
+      width: 56px; height: 56px;
+      border: 1px solid var(--success);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin: 0 auto 20px;
+    }
+    .booking-done h4 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .booking-done p {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 2;
+    }
+
+    /* ===== Vincle紹介セクション ===== */
+    .about-section {
+      background: #2b2b2b;
+      color: #e8e5e2;
+      padding: 100px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-section .container {
+      max-width: 800px;
+    }
+    .about-section .section-en {
+      color: rgba(214,91,66,0.8);
+    }
+    .about-section .section-title {
+      color: #f0ede9;
+    }
+    .about-logo {
+      margin-bottom: 48px;
+    }
+    .about-logo img {
+      height: 32px;
+      width: auto;
+      opacity: 0.9;
+    }
+    .about-desc {
+      font-size: 0.9rem;
+      color: #a6a4a3;
+      line-height: 2.2;
+      margin-bottom: 48px;
+    }
+    .about-desc strong {
+      color: #e8e5e2;
+      font-weight: 500;
+    }
+    .about-values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .about-value {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+    }
+    .about-value .val-en {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .about-value .val-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f0ede9;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .about-value .val-desc {
+      font-size: 0.78rem;
+      color: #8a8886;
+      line-height: 1.9;
+    }
+    .about-origin {
+      border-left: 2px solid var(--accent);
+      padding-left: 24px;
+      margin-bottom: 48px;
+    }
+    .about-origin .origin-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .about-origin p {
+      font-size: 0.82rem;
+      color: #a6a4a3;
+      line-height: 2;
+    }
+    .about-origin strong {
+      color: #e8e5e2;
+      font-weight: 500;
+    }
+    .about-cta {
+      text-align: center;
+    }
+    .about-cta .tagline-large {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: 6px;
+      color: rgba(255,255,255,0.15);
+      margin-bottom: 24px;
+    }
+    .btn-about {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 40px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: #e8e5e2;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-about:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .footer {
+      background: #222;
+      text-align: center;
+      padding: 40px 24px 48px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      color: #666;
+      letter-spacing: 2px;
+    }
+    .footer-logo {
+      margin-bottom: 12px;
+    }
+    .footer-logo img {
+      height: 16px;
+      opacity: 0.4;
+    }
+
+    @media (max-width: 640px) {
+      .about-values { grid-template-columns: 1fr; gap: 24px; }
+      .about-section { padding: 64px 20px; }
+    }
+
+    /* ===== アニメーション ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== レスポンシブ ===== */
+    @media (max-width: 640px) {
+      .nav { padding: 16px 20px; }
+      .nav.scrolled { padding: 12px 20px; }
+      .hero h1 { font-size: 1.8rem; }
+      .hero { padding: 100px 20px 60px; }
+      .form-card { padding: 32px 24px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .score-comparison { gap: 24px; }
+      .score-ring { width: 140px; height: 140px; }
+      .score-ring .number { font-size: 2.4rem; }
+      .section { padding: 64px 20px; }
+      .section-title { font-size: 1.3rem; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+      .trust-points { gap: 20px; }
+      .modal-header, .modal-body { padding-left: 24px; padding-right: 24px; }
+      .booking-form .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ナビゲーション -->
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#">
+    <img src="/logo.png" alt="Vincle">
+    <span class="tagline">Win together.</span>
+  </a>
+  <a class="nav-link" href="/about.html">About</a>
+</nav>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-en">Vincle &mdash; Free Website Diagnostic</div>
+    <h1>あなたのお店のHP<br>集客できていますか</h1>
+    <p class="hero-desc">
+      URLを入れるだけ。<br>
+      今の実力と、改善後の伸びしろが一目でわかります。
+    </p>
+    <div class="hero-scroll">
+      <a href="#diagnose">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 診断セクション -->
+<section class="section section-light" id="diagnose">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-en">Diagnose</div>
+      <h2 class="section-title">無料診断を始める</h2>
+      <p class="section-desc">
+        ホームページのURLを入力するだけで、SEO・スマホ対応・集客力など<br>
+        6つの項目を自動で分析します。
+      </p>
+    </div>
+
+    <div class="form-card reveal">
+      <form id="analyzeForm">
+        <div class="input-group">
+          <label>URL</label>
+          <input type="text" id="urlInput" placeholder="https://www.your-restaurant.com" required>
+        </div>
+        <div class="form-row">
+          <div class="input-group">
+            <label>SHOP NAME</label>
+            <input type="text" id="shopName" placeholder="お店の名前">
+          </div>
+          <div class="input-group">
+            <label>EMAIL</label>
+            <input type="email" id="emailInput" placeholder="info@example.com">
+            <div class="hint">診断結果の詳細をお送りします</div>
+          </div>
+        </div>
+        <button type="submit" class="btn" id="btnAnalyze">DIAGNOSE</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ローディング -->
+<div class="loading" id="loading">
+  <div class="loader"></div>
+  <p>Analyzing...</p>
+</div>
+
+<div class="error-msg" id="errorMsg"></div>
+
+<!-- 結果 -->
+<div class="results" id="results">
+
+  <!-- スコア比較 -->
+  <section class="section score-section">
+    <div class="container">
+      <div class="section-en">Result</div>
+      <h2 class="section-title">診断結果</h2>
+      <div class="score-url" id="analyzedUrl"></div>
+
+      <div class="score-comparison">
+        <div class="score-box">
+          <div class="label">Current Score</div>
+          <div class="score-ring">
+            <svg viewBox="0 0 180 180">
+              <circle class="bg" cx="90" cy="90" r="70" fill="none" stroke-width="6"/>
+              <circle class="progress" id="currentProgress" cx="90" cy="90" r="70" fill="none" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+            <div class="value">
+              <div class="number" id="currentScore">0</div>
+              <div class="unit">/ 100</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="score-arrow">&#8594;</div>
+
+        <div class="score-box">
+          <div class="label">After Improvement</div>
+          <div class="score-ring">
+            <svg viewBox="0 0 180 180">
+              <circle class="bg" cx="90" cy="90" r="70" fill="none" stroke-width="6"/>
+              <circle class="progress" id="potentialProgress" cx="90" cy="90" r="70" fill="none" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+            <div class="value">
+              <div class="number" id="potentialScore">0</div>
+              <div class="unit">/ 100</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-diff-badge" id="scoreDiff"></div>
+      <div class="issue-summary" id="issueSummary"></div>
+    </div>
+  </section>
+
+  <!-- カテゴリ別 -->
+  <section class="category-section">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-en">Category</div>
+        <h2 class="section-title">カテゴリ別スコア</h2>
+      </div>
+      <div id="categoryList" class="reveal"></div>
+    </div>
+  </section>
+
+  <!-- 成長グラフ -->
+  <section class="section growth-section">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-en">Simulation</div>
+        <h2 class="section-title">改善スケジュール</h2>
+        <p class="section-desc">プロのサポートで、6ヶ月後にはここまで伸ばせます</p>
+      </div>
+      <div class="chart-container reveal">
+        <canvas id="growthChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-en">Contact</div>
+        <h2 class="section-title">具体的な改善方法を<br>無料でお伝えします</h2>
+        <p class="section-desc">
+          この診断で <strong id="ctaIssueCount">0</strong>件の改善ポイントが見つかりました。<br>
+          どこから手をつけるべきか、優先順位と具体的な方法を<br>Vincleが無料でご説明します。
+        </p>
+      </div>
+      <div class="cta-buttons reveal">
+        <button class="btn-cta primary" onclick="openBooking('visit')">
+          訪問して相談する
+        </button>
+        <button class="btn-cta secondary" onclick="openBooking('online')">
+          オンラインで相談する
+        </button>
+      </div>
+      <div class="trust-points reveal">
+        <div class="trust-point"><span class="check">&#10003;</span> 完全無料</div>
+        <div class="trust-point"><span class="check">&#10003;</span> 所要時間30分</div>
+        <div class="trust-point"><span class="check">&#10003;</span> 改善策をお持ち帰り</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Vincle 企業紹介 -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="reveal">
+      <div class="about-logo">
+        <img src="/logo.png" alt="Vincle">
+      </div>
+      <div class="section-en">About Us</div>
+      <h2 class="section-title">勝利の輪を、共に。</h2>
+      <p class="about-desc">
+        いいサービス、いいプロダクト、いい人柄を持っているのに、<br>
+        それを届ける術を知らないまま苦しんでいる中小企業がある。<br><br>
+        Vincleは、<strong>「代わりにやる」のではなく「一緒に学ぶ」</strong>伴走型のマーケティング支援を行います。<br>
+        税理士のように離れられない存在として、ずっと横に寄り添いながら、<br>
+        <strong>結果を出すこと、勝つことに執着する。</strong>それがVincleです。
+      </p>
+    </div>
+
+    <div class="about-values reveal">
+      <div class="about-value">
+        <div class="val-en">Value 01</div>
+        <div class="val-title">伴走する</div>
+        <div class="val-desc">一度きりのコンサルではなく、企業の横にずっと寄り添い、共に学び、共に成長する。</div>
+      </div>
+      <div class="about-value">
+        <div class="val-en">Value 02</div>
+        <div class="val-title">勝ちにこだわる</div>
+        <div class="val-desc">寄り添うだけでは売上は上がらない。結果を出すこと、勝つことに執着する。</div>
+      </div>
+      <div class="about-value">
+        <div class="val-en">Value 03</div>
+        <div class="val-title">届ける力を渡す</div>
+        <div class="val-desc">マーケティングを代行するのではなく、その本質を共に学び、自走できる力を育てる。</div>
+      </div>
+    </div>
+
+    <div class="about-origin reveal">
+      <div class="origin-label">Name Origin</div>
+      <p>
+        <strong>vincere</strong>（ラテン語）=「勝つ」と <strong>circle</strong>（英語）=「輪」を掛け合わせた造語。<br>
+        クライアントと共に勝ちに行く姿勢と、切れない関係性を表現しています。
+      </p>
+    </div>
+
+    <div class="about-cta reveal">
+      <div class="tagline-large">WIN TOGETHER.</div>
+      <a href="#diagnose" class="btn-about">まずは無料診断を試す &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- 予約モーダル -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">無料相談を予約する</h3>
+      <button class="modal-close" onclick="closeBooking()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form class="booking-form" id="bookingForm">
+        <div class="method-selector">
+          <button type="button" class="method-btn active" data-method="visit" onclick="selectMethod('visit')">
+            <span class="icon">&#128101;</span>訪問で相談
+          </button>
+          <button type="button" class="method-btn" data-method="online" onclick="selectMethod('online')">
+            <span class="icon">&#128187;</span>オンラインで相談
+          </button>
+        </div>
+
+        <div class="field">
+          <label>NAME *</label>
+          <input type="text" id="bookingName" placeholder="山田 太郎" required>
+        </div>
+        <div class="field">
+          <label>SHOP NAME *</label>
+          <input type="text" id="bookingShop" placeholder="お店の名前" required>
+        </div>
+        <div class="field">
+          <label>PHONE *</label>
+          <input type="tel" id="bookingPhone" placeholder="090-1234-5678" required>
+        </div>
+        <div class="field">
+          <label>EMAIL *</label>
+          <input type="email" id="bookingEmail" placeholder="info@example.com" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>DATE *</label>
+            <input type="date" id="bookingDate" required>
+          </div>
+          <div class="field">
+            <label>TIME *</label>
+            <select id="bookingTime" required>
+              <option value="">選択してください</option>
+              <option value="10:00">10:00 -</option>
+              <option value="11:00">11:00 -</option>
+              <option value="13:00">13:00 -</option>
+              <option value="14:00">14:00 -</option>
+              <option value="15:00">15:00 -</option>
+              <option value="16:00">16:00 -</option>
+              <option value="17:00">17:00 -</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" id="addressField">
+          <label>ADDRESS</label>
+          <input type="text" id="bookingAddress" placeholder="訪問先の住所">
+        </div>
+        <div class="field">
+          <label>NOTE</label>
+          <textarea id="bookingNote" placeholder="気になっていることがあればご記入ください"></textarea>
+        </div>
+        <input type="hidden" id="bookingMethod" value="visit">
+        <input type="hidden" id="bookingDiagUrl" value="">
+        <input type="hidden" id="bookingDiagScore" value="">
+        <button type="submit" class="btn-submit-booking" id="btnSubmitBooking">この内容で予約する</button>
+      </form>
+
+      <div class="booking-done" id="bookingDone">
+        <div class="done-icon">&#10003;</div>
+        <h4>ご予約ありがとうございます</h4>
+        <p id="bookingConfirmMsg">
+          担当者より24時間以内にご連絡いたします。<br>
+          診断結果の詳細と具体的な改善プランを<br>ご用意してお待ちしております。
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-logo"><img src="/logo.png" alt="Vincle"></div>
+  &copy; 2026 VINCLE INC. ALL RIGHTS RESERVED.
+</div>
+
+<script>
+// ===== ナビゲーション スクロール =====
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== スクロールアニメーション =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== チャート描画 =====
+function drawGrowthChart(canvas, data) {
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+  const W = rect.width;
+  const H = rect.height;
+
+  const padTop = 30, padBottom = 50, padLeft = 45, padRight = 20;
+  const chartW = W - padLeft - padRight;
+  const chartH = H - padTop - padBottom;
+  const minY = 0, maxY = 100;
+
+  function xPos(i) { return padLeft + (i / (data.length - 1)) * chartW; }
+  function yPos(v) { return padTop + chartH - ((v - minY) / (maxY - minY)) * chartH; }
+
+  // グリッド
+  ctx.strokeStyle = '#d6d2cf';
+  ctx.lineWidth = 0.5;
+  for (let v = 0; v <= 100; v += 25) {
+    const y = yPos(v);
+    ctx.beginPath();
+    ctx.moveTo(padLeft, y);
+    ctx.lineTo(W - padRight, y);
+    ctx.stroke();
+    ctx.fillStyle = '#a6a4a3';
+    ctx.font = '500 10px Montserrat, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(v, padLeft - 10, y + 3);
+  }
+
+  // エリア
+  const grad = ctx.createLinearGradient(0, padTop, 0, padTop + chartH);
+  grad.addColorStop(0, 'rgba(214, 91, 66, 0.12)');
+  grad.addColorStop(1, 'rgba(214, 91, 66, 0.01)');
+  ctx.beginPath();
+  ctx.moveTo(xPos(0), yPos(minY));
+  data.forEach((d, i) => ctx.lineTo(xPos(i), yPos(d.score)));
+  ctx.lineTo(xPos(data.length - 1), yPos(minY));
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // ライン
+  ctx.beginPath();
+  data.forEach((d, i) => {
+    if (i === 0) ctx.moveTo(xPos(i), yPos(d.score));
+    else ctx.lineTo(xPos(i), yPos(d.score));
+  });
+  ctx.strokeStyle = '#d65b42';
+  ctx.lineWidth = 2;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  // ドット＆ラベル
+  data.forEach((d, i) => {
+    const x = xPos(i);
+    const y = yPos(d.score);
+
+    ctx.beginPath();
+    ctx.arc(x, y, i === 0 ? 5 : 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = i === 0 ? '#d65b42' : '#d65b42';
+    ctx.fill();
+    ctx.strokeStyle = '#f7f5f5';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#494b4d';
+    ctx.font = '600 10px Montserrat, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(d.score, x, y - 12);
+
+    ctx.fillStyle = i === 0 ? '#d65b42' : '#a6a4a3';
+    ctx.font = i === 0 ? '600 9px "Noto Sans JP", sans-serif' : '400 9px "Noto Sans JP", sans-serif';
+    ctx.fillText(d.month, x, H - padBottom + 18);
+  });
+
+  // 現在マーカー
+  ctx.setLineDash([3, 3]);
+  ctx.strokeStyle = 'rgba(214,91,66,0.3)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(xPos(0), yPos(data[0].score));
+  ctx.lineTo(xPos(0), padTop + chartH);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+// ===== メインロジック =====
+const form = document.getElementById('analyzeForm');
+const loading = document.getElementById('loading');
+const resultsDiv = document.getElementById('results');
+const errorMsg = document.getElementById('errorMsg');
+const btnAnalyze = document.getElementById('btnAnalyze');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const url = document.getElementById('urlInput').value.trim();
+  const email = document.getElementById('emailInput').value.trim();
+  const shopName = document.getElementById('shopName').value.trim();
+  if (!url) return;
+
+  loading.classList.add('active');
+  resultsDiv.classList.remove('active');
+  errorMsg.classList.remove('active');
+  btnAnalyze.disabled = true;
+  btnAnalyze.textContent = 'ANALYZING...';
+
+  try {
+    const res = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url, email, shopName }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || '分析に失敗しました');
+    renderResults(data, shopName);
+  } catch (err) {
+    errorMsg.textContent = err.message;
+    errorMsg.classList.add('active');
+  } finally {
+    loading.classList.remove('active');
+    btnAnalyze.disabled = false;
+    btnAnalyze.textContent = 'DIAGNOSE';
+  }
+});
+
+function renderResults(data, shopName) {
+  const current = data.percentage;
+  const potential = data.potentialPercentage;
+  const circumference = 2 * Math.PI * 70;
+
+  document.getElementById('analyzedUrl').textContent = data.analyzedUrl;
+
+  // 現在スコア
+  const cp = document.getElementById('currentProgress');
+  cp.style.stroke = current >= 60 ? '#5a8a6e' : current >= 40 ? '#c9a84c' : '#d65b42';
+  cp.style.strokeDasharray = circumference;
+  cp.style.strokeDashoffset = circumference;
+  setTimeout(() => { cp.style.strokeDashoffset = circumference - (circumference * current / 100); }, 300);
+  animateNumber(document.getElementById('currentScore'), 0, current, 2000);
+
+  // 改善後スコア
+  const pp = document.getElementById('potentialProgress');
+  pp.style.stroke = '#5a8a6e';
+  pp.style.strokeDasharray = circumference;
+  pp.style.strokeDashoffset = circumference;
+  setTimeout(() => { pp.style.strokeDashoffset = circumference - (circumference * potential / 100); }, 900);
+  animateNumber(document.getElementById('potentialScore'), 0, potential, 2500);
+
+  document.getElementById('scoreDiff').textContent = `+ ${potential - current} POINTS UP`;
+
+  document.getElementById('issueSummary').innerHTML =
+    `<strong>${data.criticalCount}件</strong>の重大な問題と<strong>${data.issueCount - data.criticalCount}件</strong>の改善ポイントが見つかりました。<br>改善により <strong>${current}点 → ${potential}点</strong> への引き上げが可能です。`;
+
+  // カテゴリバー
+  const catList = document.getElementById('categoryList');
+  catList.innerHTML = data.categoryScores.map(cat => {
+    const cls = cat.percentage >= 70 ? 'high' : cat.percentage >= 40 ? 'mid' : 'low';
+    const color = cls === 'high' ? '#5a8a6e' : cls === 'mid' ? '#c9a84c' : '#d65b42';
+    return `
+      <div class="cat-bar-item">
+        <div class="cat-bar-header">
+          <span class="name">${cat.icon} ${cat.name}</span>
+          <span class="pct" style="color:${color}">${cat.percentage}</span>
+        </div>
+        <div class="cat-bar-track">
+          <div class="cat-bar-fill ${cls}" data-width="${cat.percentage}"></div>
+        </div>
+      </div>`;
+  }).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.cat-bar-fill').forEach(bar => {
+      bar.style.width = bar.dataset.width + '%';
+    });
+  }, 400);
+
+  // チャート
+  const canvas = document.getElementById('growthChart');
+  setTimeout(() => drawGrowthChart(canvas, data.growthTimeline), 600);
+
+  // CTA
+  document.getElementById('ctaIssueCount').textContent = data.issueCount;
+  document.getElementById('bookingDiagUrl').value = data.analyzedUrl;
+  document.getElementById('bookingDiagScore').value = current;
+  if (shopName) document.getElementById('bookingShop').value = shopName;
+  const emailVal = document.getElementById('emailInput').value.trim();
+  if (emailVal) document.getElementById('bookingEmail').value = emailVal;
+
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  document.getElementById('bookingDate').min = tomorrow.toISOString().split('T')[0];
+
+  resultsDiv.classList.add('active');
+
+  // reveal再監視
+  setTimeout(() => {
+    document.querySelectorAll('.results .reveal').forEach(el => observer.observe(el));
+    resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function animateNumber(el, start, end, duration) {
+  const t0 = performance.now();
+  function tick(now) {
+    const p = Math.min((now - t0) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(start + (end - start) * ease);
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// ===== 予約モーダル =====
+let currentMethod = 'visit';
+
+function openBooking(method) {
+  selectMethod(method);
+  document.getElementById('bookingModal').classList.add('active');
+  document.getElementById('bookingForm').style.display = 'block';
+  document.getElementById('bookingDone').classList.remove('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBooking() {
+  document.getElementById('bookingModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function selectMethod(method) {
+  currentMethod = method;
+  document.getElementById('bookingMethod').value = method;
+  document.querySelectorAll('.method-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.method === method);
+  });
+  document.getElementById('addressField').style.display = method === 'visit' ? 'block' : 'none';
+  document.getElementById('modalTitle').textContent =
+    method === 'visit' ? '訪問での無料相談を予約' : 'オンライン無料相談を予約';
+}
+
+document.getElementById('bookingModal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeBooking();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeBooking();
+});
+
+document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('btnSubmitBooking');
+  btn.disabled = true;
+  btn.textContent = '送信中...';
+
+  const booking = {
+    method: document.getElementById('bookingMethod').value,
+    name: document.getElementById('bookingName').value.trim(),
+    shopName: document.getElementById('bookingShop').value.trim(),
+    phone: document.getElementById('bookingPhone').value.trim(),
+    email: document.getElementById('bookingEmail').value.trim(),
+    date: document.getElementById('bookingDate').value,
+    time: document.getElementById('bookingTime').value,
+    address: document.getElementById('bookingAddress').value.trim(),
+    note: document.getElementById('bookingNote').value.trim(),
+    diagUrl: document.getElementById('bookingDiagUrl').value,
+    diagScore: document.getElementById('bookingDiagScore').value,
+  };
+
+  try {
+    const res = await fetch('/api/booking', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(booking),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || '送信に失敗しました');
+
+    document.getElementById('bookingForm').style.display = 'none';
+    document.getElementById('bookingDone').classList.add('active');
+
+    const methodLabel = booking.method === 'visit' ? 'ご訪問' : 'オンライン会議';
+    document.getElementById('bookingConfirmMsg').innerHTML =
+      `<strong>${booking.date} ${booking.time}〜</strong> ${methodLabel}のご予約を承りました。<br><br>` +
+      `担当者より <strong>24時間以内</strong> にご連絡いたします。<br>` +
+      `診断結果の詳細と具体的な改善プランを<br>ご用意してお待ちしております。`;
+  } catch (err) {
+    alert('送信に失敗しました: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'この内容で予約する';
+  }
+});
+
+// リサイズ
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const canvas = document.getElementById('growthChart');
+    if (canvas._data) drawGrowthChart(canvas, canvas._data);
+  }, 200);
+});
+</script>
+
+</body>
+</html>

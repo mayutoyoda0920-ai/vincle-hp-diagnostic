@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Vincle - Win together.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e6e1de;
+      --bg-light: #f7f5f5;
+      --bg-dark: #2b2b2b;
+      --card: #ffffff;
+      --text: #494b4d;
+      --text-light: #a6a4a3;
+      --accent: #d65b42;
+      --accent-dark: #c04a33;
+      --border: #d6d2cf;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== ナビ ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s, padding 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(43,43,43,0.95);
+      backdrop-filter: blur(12px);
+      padding: 14px 40px;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.15);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo img { height: 20px; width: auto; }
+    .nav-logo .tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.5);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-link {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-link:hover { color: var(--accent); }
+    .nav-link.active { color: #fff; }
+
+    /* ===== ヒーロー ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 100px;
+      background: var(--bg-dark);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 50% 80%, rgba(214,91,66,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+    .hero-logo {
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-logo img { height: 40px; width: auto; }
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      line-height: 1.7;
+      letter-spacing: 3px;
+      color: #f0ede9;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-desc {
+      font-size: 0.9rem;
+      color: #8a8886;
+      line-height: 2.2;
+      max-width: 540px;
+      margin: 0 auto 56px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-scroll {
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .hero-scroll a {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #8a8886;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: var(--accent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 0.3; transform: scaleY(0.5); transform-origin: bottom; }
+    }
+
+    /* ===== 共通 ===== */
+    .container { max-width: 880px; margin: 0 auto; }
+    .container-narrow { max-width: 680px; margin: 0 auto; }
+
+    .section-en {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .section-desc {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 2.2;
+      margin-bottom: 56px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== 想い ===== */
+    .story-section {
+      padding: 120px 24px;
+      background: var(--bg-light);
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .story-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-top: 6px;
+      position: sticky;
+      top: 100px;
+    }
+    .story-content p {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 2.4;
+      margin-bottom: 32px;
+    }
+    .story-content p:last-child { margin-bottom: 0; }
+    .story-content strong {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .story-content .highlight {
+      display: inline;
+      background: linear-gradient(transparent 60%, rgba(214,91,66,0.15) 60%);
+    }
+
+    /* ===== バリュー ===== */
+    .values-section {
+      padding: 120px 24px;
+      background: var(--bg);
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 64px;
+    }
+    .value-card {
+      border-top: 2px solid var(--accent);
+      padding-top: 28px;
+    }
+    .value-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: rgba(214,91,66,0.15);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .value-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .value-desc {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 2;
+    }
+
+    /* ===== 名前の由来 ===== */
+    .origin-section {
+      padding: 120px 24px;
+      background: var(--bg-dark);
+      color: #e8e5e2;
+    }
+    .origin-section .section-title { color: #f0ede9; }
+    .origin-section .section-en { color: rgba(214,91,66,0.8); }
+    .origin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 64px;
+    }
+    .origin-word {
+      padding: 40px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .origin-word .word {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #f0ede9;
+      margin-bottom: 6px;
+      letter-spacing: 2px;
+    }
+    .origin-word .lang {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .origin-word .meaning {
+      font-size: 0.85rem;
+      color: #8a8886;
+      line-height: 2;
+    }
+    .origin-word .meaning strong { color: #e8e5e2; font-weight: 500; }
+    .origin-result {
+      text-align: center;
+      margin-top: 64px;
+    }
+    .origin-result .name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 12px;
+      color: #f0ede9;
+      margin-bottom: 8px;
+    }
+    .origin-result .reading {
+      font-size: 0.85rem;
+      color: #8a8886;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+    .origin-result .tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: rgba(214,91,66,0.6);
+    }
+
+    /* ===== サービス ===== */
+    .service-section {
+      padding: 120px 24px;
+      background: var(--bg-light);
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+    .service-card {
+      background: var(--card);
+      padding: 40px 32px;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-4px); }
+    .service-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .service-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .service-desc {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 2;
+    }
+
+    /* ===== メッセージ ===== */
+    .message-section {
+      padding: 140px 24px;
+      background: var(--bg);
+      text-align: center;
+    }
+    .message-section .tagline-bg {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: 12px;
+      color: rgba(73,75,77,0.06);
+      margin-bottom: -20px;
+      position: relative;
+      z-index: 0;
+    }
+    .message-section .message-text {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      line-height: 2;
+      color: var(--text);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 48px;
+    }
+    .message-section .message-sub {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 2.2;
+      max-width: 520px;
+      margin: 0 auto 56px;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      padding: 100px 24px;
+      background: var(--bg-dark);
+      text-align: center;
+    }
+    .cta-section .section-en { color: rgba(214,91,66,0.8); }
+    .cta-section .section-title { color: #f0ede9; }
+    .cta-section .section-desc { color: #8a8886; }
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 44px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      border: none;
+    }
+    .btn-cta.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-cta.primary:hover { background: var(--accent-dark); }
+    .btn-cta.outline {
+      background: transparent;
+      color: #e8e5e2;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn-cta.outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ===== フッター ===== */
+    .footer {
+      background: #1a1a1a;
+      padding: 56px 24px;
+    }
+    .footer-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .footer-brand {}
+    .footer-brand img { height: 18px; margin-bottom: 12px; opacity: 0.6; }
+    .footer-brand .copy {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      color: #555;
+      letter-spacing: 1px;
+    }
+    .footer-nav {
+      display: flex;
+      gap: 32px;
+    }
+    .footer-nav a {
+      font-size: 0.72rem;
+      color: #666;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    .footer-nav a:hover { color: var(--accent); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .nav { padding: 16px 20px; }
+      .nav.scrolled { padding: 12px 20px; }
+      .nav-links { gap: 16px; }
+      .hero h1 { font-size: 1.7rem; }
+      .hero { padding: 100px 20px 80px; }
+      .story-grid { grid-template-columns: 1fr; gap: 16px; }
+      .story-label { position: static; }
+      .values-grid { grid-template-columns: 1fr; gap: 28px; }
+      .origin-grid { grid-template-columns: 1fr; gap: 24px; }
+      .origin-result .name { font-size: 2rem; letter-spacing: 6px; }
+      .service-grid { grid-template-columns: 1fr; gap: 16px; }
+      .message-section .tagline-bg { font-size: 2rem; letter-spacing: 6px; }
+      .message-section .message-text { font-size: 1.2rem; }
+      .section-title { font-size: 1.3rem; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ナビ -->
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="/">
+    <img src="/logo.png" alt="Vincle">
+    <span class="tagline">Win together.</span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link active" href="/about.html">About</a>
+    <a class="nav-link" href="/">Diagnostic</a>
+  </div>
+</nav>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-logo">
+      <img src="/logo.png" alt="Vincle">
+    </div>
+    <h1>勝利の輪を、共に。</h1>
+    <p class="hero-desc">
+      いいものを持っているのに、伝え方がわからない。<br>
+      そんな企業のそばにいて、共に勝つ。<br>
+      それがVincleです。
+    </p>
+    <div class="hero-scroll">
+      <a href="#story">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 想い -->
+<section class="story-section" id="story">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-en">Our Story</div>
+      <h2 class="section-title">創業の想い</h2>
+    </div>
+
+    <div class="story-grid reveal">
+      <div class="story-label">Background</div>
+      <div class="story-content">
+        <p>
+          自身が起業した際、<span class="highlight">マーケティングという言葉すら知らなかった。</span><br>
+          技術にも商品にも人柄にも自信がある。なのに、それを届ける術を知らないまま、経営に苦しんだ。
+        </p>
+        <p>
+          この原体験から、同じように<strong>「いいサービス・プロダクト・人柄を持っているのに、プロモーションやマーケティングがうまくいっていない中小企業」</strong>を助けたいという想いが生まれました。
+        </p>
+      </div>
+    </div>
+
+    <div class="story-grid reveal" style="margin-top: 64px;">
+      <div class="story-label">Philosophy</div>
+      <div class="story-content">
+        <p>
+          私たちは<strong>「代わりにやる」のではなく「一緒に学ぶ」</strong>。<br>
+          マーケティングを代行するのではなく、その本質を共に学び、クライアント自身が成長できる伴走型の支援を行います。
+        </p>
+        <p>
+          税理士のように離れられない存在。<br>
+          一度きりのコンサルではなく、企業にとっての<span class="highlight">ずっと横にいてアドバイスを続ける関係</span>を目指しています。
+        </p>
+        <p>
+          そして何より、<strong>勝ちにこだわる。</strong><br>
+          寄り添うだけでは売上は上がらない。結果を出すこと、勝つことに執着する姿勢が、Vincleの最大の特徴です。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- バリュー -->
+<section class="values-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-en">Values</div>
+      <h2 class="section-title">3つの約束</h2>
+    </div>
+
+    <div class="values-grid reveal">
+      <div class="value-card">
+        <div class="value-num">01</div>
+        <div class="value-title">伴走する</div>
+        <div class="value-desc">
+          一度きりのコンサルではなく、企業の横にずっと寄り添い、共に学び、共に成長する。税理士のように離れられない存在として。
+        </div>
+      </div>
+      <div class="value-card">
+        <div class="value-num">02</div>
+        <div class="value-title">勝ちにこだわる</div>
+        <div class="value-desc">
+          寄り添うだけでは売上は上がらない。結果を出すこと、勝つことに執着する。数字で語れる成果を出す。
+        </div>
+      </div>
+      <div class="value-card">
+        <div class="value-num">03</div>
+        <div class="value-title">届ける力を渡す</div>
+        <div class="value-desc">
+          マーケティングを代行するのではなく、その本質を共に学び、クライアント自身が自走できる力を育てる。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 名前の由来 -->
+<section class="origin-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-en">Name Origin</div>
+      <h2 class="section-title">名前の由来</h2>
+    </div>
+
+    <div class="origin-grid reveal">
+      <div class="origin-word">
+        <div class="word">vincere</div>
+        <div class="lang">Latin</div>
+        <div class="meaning">
+          <strong>「勝つ」</strong>を意味するラテン語。<br>
+          クライアントと共に勝ちに行く。<br>
+          結果に執着するVincleの姿勢そのもの。
+        </div>
+      </div>
+      <div class="origin-word">
+        <div class="word">circle</div>
+        <div class="lang">English</div>
+        <div class="meaning">
+          <strong>「輪」</strong>を意味する英語。<br>
+          クライアントとの切れない関係性。<br>
+          勝利の輪を共に作り、共に広げる。
+        </div>
+      </div>
+    </div>
+
+    <div class="origin-result reveal">
+      <div class="name">VINCLE</div>
+      <div class="reading">ヴィンクル</div>
+      <div class="tag">WIN TOGETHER.</div>
+    </div>
+  </div>
+</section>
+
+<!-- サービス -->
+<section class="service-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-en">Service</div>
+      <h2 class="section-title">Vincleにできること</h2>
+      <p class="section-desc">
+        いいものを持っているのに伝え方がわからない中小企業。<br>
+        業種を問わず、経営者の「想い」と「実力」が埋もれている企業すべてが対象です。
+      </p>
+    </div>
+
+    <div class="service-grid reveal">
+      <div class="service-card">
+        <div class="service-num">SERVICE 01</div>
+        <div class="service-title">HP診断・改善</div>
+        <div class="service-desc">
+          ホームページをプロの目線で分析。SEO・スマホ対応・コンテンツ・予約導線など、集客に直結する改善を実行します。
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">SERVICE 02</div>
+        <div class="service-title">集客コンサルティング</div>
+        <div class="service-desc">
+          SNS運用、MEO対策、広告戦略など、お店に最適な集客方法を共に考え、共に実行。代行ではなく伴走します。
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">SERVICE 03</div>
+        <div class="service-title">マネジメント支援</div>
+        <div class="service-desc">
+          人材確保・育成からオペレーション改善まで。お店の経営全体を見据えた継続的なアドバイスを行います。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- メッセージ -->
+<section class="message-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="tagline-bg">WIN TOGETHER</div>
+      <div class="message-text">
+        あなたの「いい」を、<br>届ける力に変える。
+      </div>
+      <p class="message-sub">
+        技術がある。商品がある。人柄がある。<br>
+        あとは、それを届ける術だけ。<br>
+        Vincleは、その最後のピースを一緒に埋めるパートナーです。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-en">Get Started</div>
+      <h2 class="section-title">まずは無料診断から</h2>
+      <p class="section-desc">
+        あなたのお店のホームページ、今どのくらいの実力か。<br>
+        URLを入れるだけで、改善の伸びしろがわかります。
+      </p>
+    </div>
+    <div class="cta-buttons reveal">
+      <a href="/" class="btn-cta primary">無料診断を試す</a>
+      <a href="mailto:contact@vincle.jp" class="btn-cta outline">お問い合わせ</a>
+    </div>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="/logo.png" alt="Vincle">
+      <div class="copy">&copy; 2026 VINCLE INC. ALL RIGHTS RESERVED.</div>
+    </div>
+    <div class="footer-nav">
+      <a href="/">Diagnostic</a>
+      <a href="/about.html">About</a>
+      <a href="mailto:contact@vincle.jp">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ナビ スクロール
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// スクロールアニメーション
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

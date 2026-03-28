@@ -1,0 +1,16 @@
+{
+  "name": "restaurant-analyzer",
+  "version": "1.0.0",
+  "description": "飲食店HP診断ツール - URLを入力するだけで改善点を自動分析",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0"
+  }
+}
