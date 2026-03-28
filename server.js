@@ -3,14 +3,50 @@ const cors = require('cors');
 const fetch = require('node-fetch');
 const cheerio = require('cheerio');
 const path = require('path');
+const mongoose = require('mongoose');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
 
-// リード情報を保存（本番ではDBに変更）
-const leads = [];
+// MongoDB接続
+const MONGO_URI = process.env.MONGO_URI || '';
+if (MONGO_URI) {
+  mongoose.connect(MONGO_URI)
+    .then(() => console.log('MongoDB 接続成功'))
+    .catch(err => console.error('MongoDB 接続失敗:', err.message));
+}
+
+// スキーマ定義
+const leadSchema = new mongoose.Schema({
+  email: String,
+  shopName: String,
+  url: String,
+  score: Number,
+  issueCount: Number,
+  criticalCount: Number,
+  categoryScores: Array,
+  analyzedAt: { type: Date, default: Date.now },
+});
+
+const bookingSchema = new mongoose.Schema({
+  method: String,
+  name: String,
+  shopName: String,
+  phone: String,
+  email: String,
+  date: String,
+  time: String,
+  address: String,
+  note: String,
+  diagUrl: String,
+  diagScore: String,
+  createdAt: { type: Date, default: Date.now },
+});
+
+const Lead = mongoose.model('Lead', leadSchema);
+const Booking = mongoose.model('Booking', bookingSchema);
 
 // メイン分析エンドポイント
 app.post('/api/analyze', async (req, res) => {
@@ -21,16 +57,6 @@ app.post('/api/analyze', async (req, res) => {
   }
 
   try {
-    // リード情報を保存
-    if (email) {
-      leads.push({
-        email,
-        shopName: shopName || '',
-        url,
-        analyzedAt: new Date().toISOString(),
-      });
-    }
-
     const targetUrl = url.startsWith('http') ? url : `https://${url}`;
 
     const response = await fetch(targetUrl, {
@@ -54,6 +80,21 @@ app.post('/api/analyze', async (req, res) => {
     const report = analyzeWebsite(html, finalUrl, headers);
     report.analyzedUrl = targetUrl;
 
+    // リード情報をDBに保存
+    if (MONGO_URI) {
+      try {
+        await Lead.create({
+          email: email || '',
+          shopName: shopName || '',
+          url: targetUrl,
+          score: report.percentage,
+          issueCount: report.issueCount,
+          criticalCount: report.criticalCount,
+          categoryScores: report.categoryScores,
+        });
+      } catch (e) { console.error('リード保存エラー:', e.message); }
+    }
+
     res.json(report);
   } catch (error) {
     res.status(500).json({
@@ -62,45 +103,51 @@ app.post('/api/analyze', async (req, res) => {
   }
 });
 
-// 予約情報を保存（本番ではDBに変更）
-const bookings = [];
-
 // 予約エンドポイント
-app.post('/api/booking', (req, res) => {
+app.post('/api/booking', async (req, res) => {
   const { method, name, shopName, phone, email, date, time } = req.body;
 
   if (!name || !shopName || !phone || !email || !date || !time) {
     return res.status(400).json({ error: '必須項目をすべて入力してください' });
   }
 
-  const booking = {
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    ...req.body,
-    createdAt: new Date().toISOString(),
-  };
-  bookings.push(booking);
+  try {
+    let bookingId = Date.now().toString(36);
 
-  console.log(`\n📅 新しい予約が入りました!`);
-  console.log(`   方法: ${method === 'visit' ? '訪問' : 'オンライン'}`);
-  console.log(`   お名前: ${name}`);
-  console.log(`   店名: ${shopName}`);
-  console.log(`   電話: ${phone}`);
-  console.log(`   メール: ${email}`);
-  console.log(`   日時: ${date} ${time}〜`);
-  if (req.body.address) console.log(`   住所: ${req.body.address}`);
-  if (req.body.note) console.log(`   備考: ${req.body.note}`);
-  console.log(`   診断URL: ${req.body.diagUrl} (${req.body.diagScore}点)\n`);
+    if (MONGO_URI) {
+      const booking = await Booking.create(req.body);
+      bookingId = booking._id.toString();
+    }
 
-  res.json({ success: true, bookingId: booking.id });
+    console.log(`\n📅 新しい予約が入りました!`);
+    console.log(`   方法: ${method === 'visit' ? '訪問' : 'オンライン'}`);
+    console.log(`   お名前: ${name}`);
+    console.log(`   店名: ${shopName}`);
+    console.log(`   電話: ${phone}`);
+    console.log(`   メール: ${email}`);
+    console.log(`   日時: ${date} ${time}〜`);
+    if (req.body.address) console.log(`   住所: ${req.body.address}`);
+    if (req.body.note) console.log(`   備考: ${req.body.note}`);
+    console.log(`   診断URL: ${req.body.diagUrl} (${req.body.diagScore}点)\n`);
+
+    res.json({ success: true, bookingId });
+  } catch (e) {
+    console.error('予約保存エラー:', e.message);
+    res.status(500).json({ error: '予約の保存に失敗しました' });
+  }
 });
 
 // リード一覧（管理用）
-app.get('/api/leads', (req, res) => {
+app.get('/api/leads', async (req, res) => {
+  if (!MONGO_URI) return res.json([]);
+  const leads = await Lead.find().sort({ analyzedAt: -1 });
   res.json(leads);
 });
 
 // 予約一覧（管理用）
-app.get('/api/bookings', (req, res) => {
+app.get('/api/bookings', async (req, res) => {
+  if (!MONGO_URI) return res.json([]);
+  const bookings = await Booking.find().sort({ createdAt: -1 });
   res.json(bookings);
 });
 
