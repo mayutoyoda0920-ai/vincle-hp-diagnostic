@@ -577,8 +577,9 @@ function analyzeWebsite(html, url, headers) {
     });
   });
 
-  // 改善後の予測スコア（満点の90%を目標）
-  const targetPercentage = 90;
+  // 目標スコア（目安）：原則90点。すでに90点以上なら100点を目標にする
+  // ※実績データに基づく予測ではなく、表示用の目安
+  const targetPercentage = results.percentage >= 90 ? 100 : 90;
   results.potentialPercentage = targetPercentage;
 
   // 改善項目数

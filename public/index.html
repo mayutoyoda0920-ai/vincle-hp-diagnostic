@@ -967,7 +967,7 @@
         <div class="score-arrow">&#8594;</div>
 
         <div class="score-box">
-          <div class="label">After Improvement</div>
+          <div class="label">Target（目安）</div>
           <div class="score-ring">
             <svg viewBox="0 0 180 180">
               <circle class="bg" cx="90" cy="90" r="70" fill="none" stroke-width="6"/>
@@ -1002,8 +1002,8 @@
     <div class="container">
       <div class="reveal">
         <div class="section-en">Simulation</div>
-        <h2 class="section-title">改善スケジュール</h2>
-        <p class="section-desc">プロのサポートで、6ヶ月後にはここまで伸ばせます</p>
+        <h2 class="section-title">改善スケジュール（目安）</h2>
+        <p class="section-desc">改善ポイントに順番に対応した場合のスコア推移の目安です。実績データに基づく予測ではありません。</p>
       </div>
       <div class="chart-container reveal">
         <canvas id="growthChart"></canvas>
@@ -1171,7 +1171,7 @@
 
 <div class="footer">
   <div class="footer-logo"><img src="/logo.png" alt="Vincle"></div>
-  &copy; 2026 VINCLE INC. ALL RIGHTS RESERVED.
+  &copy; 2026 Vincle ALL RIGHTS RESERVED.
 </div>
 
 <script>
@@ -1345,10 +1345,10 @@ function renderResults(data, shopName) {
   setTimeout(() => { pp.style.strokeDashoffset = circumference - (circumference * potential / 100); }, 900);
   animateNumber(document.getElementById('potentialScore'), 0, potential, 2500);
 
-  document.getElementById('scoreDiff').textContent = `+ ${potential - current} POINTS UP`;
+  document.getElementById('scoreDiff').textContent = potential > current ? `目標まで + ${potential - current} POINTS` : '目標スコアに到達しています';
 
   document.getElementById('issueSummary').innerHTML =
-    `<strong>${data.criticalCount}件</strong>の重大な問題と<strong>${data.issueCount - data.criticalCount}件</strong>の改善ポイントが見つかりました。<br>改善により <strong>${current}点 → ${potential}点</strong> への引き上げが可能です。`;
+    `<strong>${data.criticalCount}件</strong>の重大な問題と<strong>${data.issueCount - data.criticalCount}件</strong>の改善ポイントが見つかりました。<br>改善の目標スコアの目安は <strong>${current}点 → ${potential}点</strong> です。`;
 
   // カテゴリバー
   const catList = document.getElementById('categoryList');
