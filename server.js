@@ -137,15 +137,34 @@ app.post('/api/booking', async (req, res) => {
   }
 });
 
+// 管理用APIの認証
+// 環境変数 ADMIN_TOKEN と一致するトークンがないと一覧を返さない。
+// ADMIN_TOKEN が未設定の場合は管理用APIを無効にする（安全側に倒す）。
+const crypto = require('crypto');
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
+
+function requireAdmin(req, res, next) {
+  if (!ADMIN_TOKEN) {
+    return res.status(403).json({ error: '管理用APIは無効です（ADMIN_TOKEN未設定）' });
+  }
+  const provided = req.get('x-admin-token') || req.query.token || '';
+  const a = Buffer.from(String(provided));
+  const b = Buffer.from(ADMIN_TOKEN);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return res.status(401).json({ error: '認証に失敗しました' });
+  }
+  next();
+}
+
 // リード一覧（管理用）
-app.get('/api/leads', async (req, res) => {
+app.get('/api/leads', requireAdmin, async (req, res) => {
   if (!MONGO_URI) return res.json([]);
   const leads = await Lead.find().sort({ analyzedAt: -1 });
   res.json(leads);
 });
 
 // 予約一覧（管理用）
-app.get('/api/bookings', async (req, res) => {
+app.get('/api/bookings', requireAdmin, async (req, res) => {
   if (!MONGO_URI) return res.json([]);
   const bookings = await Booking.find().sort({ createdAt: -1 });
   res.json(bookings);
